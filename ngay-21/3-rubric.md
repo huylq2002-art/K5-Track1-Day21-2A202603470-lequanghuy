@@ -2,6 +2,10 @@
 
 Chốt và commit toàn bộ tiêu chí, thang điểm, lỗi nghiêm trọng, quality bar và luật quyết định **trước khi** chạy đánh giá toàn bộ dataset cho App v1.
 
+> **Lịch sử phiên bản Rubric & Judge:**
+> - **`v1.0` (commit `93fa6a1` — chốt trước khi chạy v1):** Phiên bản dùng để chấm toàn bộ điểm trong `ket-qua/v1.csv` và `ket-qua/v2.csv`.
+> - **`v1.1` (commit `6b0e4c2` — cập nhật sau hai lần chạy v1/v2):** Bổ sung làm rõ 3 điểm biên cho các vòng đánh giá tiếp theo (từ v3 trên dataset `v1.1`): (1) tách loại trừ tuyệt đối thứ tự `Ship → Iterate → Revert`, (2) bổ sung quy tắc `≥ 2 lỗi nhẹ → 0 điểm` để đóng kín thang 0–2, và (3) ghi rõ giới hạn của `scripts/cham_ket_qua.py`. Bản `v1.1` **không thay đổi bất kỳ ngưỡng Quality Bar nào** và **không làm thay đổi bất kỳ điểm số nào đã ghi trong `ket-qua/v1.csv`, `ket-qua/v2.csv`** hay quyết định `ITERATE`.
+
 ## Vibe check 5 input
 
 Đã mở một cửa sổ Chat App mới (chỉ dán `ngay-21/prompts/app-v1.md`, không gửi ground truth) và chạy thử 5 input đại diện (`A01`, `A03`, `A04`, `A06`, `A20`). Quan sát thấy 3 kiểu hỏng thật lặp lại:

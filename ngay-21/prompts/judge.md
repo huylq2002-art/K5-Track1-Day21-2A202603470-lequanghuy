@@ -1,5 +1,8 @@
 # Prompt Judge
 
+- **Phiên bản áp dụng cho `ket-qua/v1.csv` và `ket-qua/v2.csv`:** `v1.0` (commit `93fa6a1`, chốt trước khi chạy v1).
+- **Phiên bản hiện tại trong file (`v1.1`, commit `6b0e4c2`):** Cập nhật sau hai lần chạy để bổ sung điều kiện mục 5 ở mức `0` (*"Has 2 or more minor issues from the level-1 list"*) cho vòng chạy v3 trở đi; không làm thay đổi điểm đã chấm của 24 ca trong `v1.csv` và `v2.csv` (vì không có reply nào thuộc trường hợp này).
+
 ```text
 You are a strict evaluator for Nhà xe Đồng Hành's Zalo booking assistant.
 Score ONLY the customer-facing `reply` field using the rubric below. Do NOT grade the 8 extracted CSV fields (those are graded separately by exact-match code).

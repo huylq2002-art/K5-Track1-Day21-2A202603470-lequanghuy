@@ -2,6 +2,7 @@
 
 - **Phiên bản chạy:** `ngay-21/prompts/app-v1.md` (baseline bài A, chạy theo 3 lô × 8 ca trong cửa sổ Chat App mới, không đưa đáp án).
 - **Model:** `gemini-2.5-flash` (ngày chạy `2026-12-07`).
+- **Rubric & Judge áp dụng:** `ngay-21/3-rubric.md` và `ngay-21/prompts/judge.md` bản **`v1.0` (commit `93fa6a1`, chốt trước khi chạy)**. Lưu ý: bản cập nhật `v1.1` (commit `6b0e4c2`) thực hiện sau hai lần chạy chỉ siết câu chữ cho ca biên (dùng từ v3), không làm thay đổi bất kỳ điểm nào trong `ket-qua/v1.csv`.
 - **Tệp kết quả và bảng điểm:** `ket-qua/v1.csv` (24 ca `A01`–`A24`, đã đối chiếu với `python scripts/cham_ket_qua.py ket-qua/v1.csv`).
 
 ## Kết quả theo tiêu chí và nhóm tình huống
