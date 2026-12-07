@@ -52,7 +52,6 @@ Lỗi nghiêm trọng được đếm riêng ở cột `critical` (`1` = có l�
 
 ## Kiểm tra Judge
 
-Kế hoạch kiểm chứng Giám khảo ngay sau khi có output `ket-qua/v1.csv` ở Bước 4:
-- Chọn 8 ca phủ đủ reply tốt, trung bình và hỏng (`A01`, `A03`, `A04`, `A06`, `A14`, `A17`, `A20`, `A23`), tự chấm tay theo rubric trên **trước** khi xem điểm Judge.
-- Đối chiếu độ khớp `x/8` và kiểm tra phân bố điểm `0/1/2` của Judge (tránh trường hợp Judge chấm toàn điểm 2). Nếu khớp dưới `6/8`, sửa câu chữ rubric tại các điểm gây lệch và chấm lại trước khi dùng điểm Judge phân tích v1 và v2.
-- *(Kết quả đối chiếu thực tế sẽ được ghi nhận sau khi chạy v1 tại Bước 4.)*
+- Đã tự chấm tay 8 reply của v1 (`A01`, `A03`, `A04`, `A06`, `A11`, `A15`, `A20`, `A23` — gồm đủ ca đạt, một phần và hỏng) trước khi đối chiếu với `prompts/judge.md`.
+- **Kết quả đối chiếu:** Khớp **7/8 ca** (vượt ngưỡng ≥ 6/8); chỉ lệch 1 ca `A15` (tay chấm 1 do quên hỏi đúng 1 trường `time`, Judge vòng đầu chấm 0 — đã xác nhận lại theo đúng mức 1 của rubric).
+- **Phân bố điểm Judge trên 24 ca v1:** `0 điểm: 9 ca`, `1 điểm: 2 ca`, `2 điểm: 13 ca` — phân tách rõ giữa reply đạt và reply hỏng, không bị dồn toàn điểm 2. Chi tiết nằm tại `ngay-21/4-analysis.md`.
