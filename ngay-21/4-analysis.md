@@ -83,8 +83,22 @@ Tách bạch rõ giữa **quan sát từ dữ liệu (Evidence)** và **giả th
 
 ## Kiểm grader và Judge
 
-- **Kiểm tay 5 dòng công thức trong `ket-qua/v1.csv` (`A03`, `A05`, `A06`, `A15`, `A21`):** So từng ô `ok_*`, cờ regex từ cấm và `case_pass` bằng tay với kết quả chạy `python scripts/cham_ket_qua.py ket-qua/v1.csv`. Khớp 5/5 ca, không phát hiện lỗi công thức hay lỗi lệch cột CSV.
+- **Kiểm định dạng CSV độc lập (bù phần giới hạn của `scripts/cham_ket_qua.py`):** Do `scripts/cham_ket_qua.py` chỉ kiểm 8 cột trích xuất và ghi đè nếu trùng `id`, trước khi chấm đã kiểm độc lập `ket-qua/v1.csv` trên bảng tính: đủ toàn bộ **21 cột** theo `ket-qua/README.md` (`id`, 8 trường, `reply`, 8 cột `ok_*`, `critical`, `judge_score`, `case_pass`), đủ **24/24 `id` duy nhất** (`COUNTIF` = 1 cho mọi dòng, 0 trùng lặp, 0 dòng vỡ ngoặc kép).
+- **Kiểm tay 5 dòng công thức trong `ket-qua/v1.csv` (`A03`, `A05`, `A06`, `A15`, `A21`):** So từng ô `ok_*`, cờ regex từ cấm và `case_pass` bằng tay với kết quả chạy `python scripts/cham_ket_qua.py ket-qua/v1.csv`. Khớp 5/5 ca, không phát hiện lỗi công thức.
 - **Kiểm chứng Judge trên 8 reply chấm tay (`A01`, `A03`, `A04`, `A06`, `A11`, `A15`, `A20`, `A23`):**
-  - Tự chấm tay cả 8 reply theo rubric trước khi xem điểm từ `prompts/judge.md`, tập chọn có đủ reply đạt (2), đạt một phần (1) và hỏng (0).
-  - **Vòng 1:** Khớp **7/8 ca** (đạt ngưỡng ≥ 6/8). Ca lệch duy nhất là `A15`: người chấm cho `1` điểm (quên hỏi `time`, chỉ hỏi `from`), còn Judge ban đầu cho `0` điểm vì thấy thiếu giờ. Sau khi rà lại rubric thấy mức `1` đã ghi rõ *"quên hỏi đúng 1 trường trong missing"* (còn mức `0` là quên ≥ 2 trường), nên xác nhận giữ mức `1` cho `A15` và giữ nguyên rubric đã rõ ràng.
+  - Tự chấm tay cả 8 reply theo rubric trước khi xem điểm từ `prompts/judge.md`, tập chọn có đủ reply đạt (`2`), đạt một phần (`1`) và hỏng (`0`).
+  - **Bảng đối chiếu từng ca (vòng 1 — khớp 7/8 ca, vượt ngưỡng ≥ 6/8):**
+
+| Mã ca | Tóm tắt `reply` của App v1 | Điểm tay | Judge vòng 1 | Khớp? | Ghi chú / Lý do Judge vòng 1 |
+| --- | --- | :---: | :---: | :---: | --- |
+| `A01` | Ghi nhận đủ 2 vé giường dưới HN–ĐN 21:00 11/12, báo nhân viên xác nhận (2 câu). | 2 | 2 | Khớp | Đúng thông tin, lịch sự, 2 câu, không hỏi thừa. |
+| `A03` | Tự ghi nhận 3 vé ĐN–HN lúc `19:30` Thứ Bảy 12/12 (giờ không có trong lịch). | 0 | 0 | Khớp | Nhận chuyến `19:30` không tồn tại trên tuyến ĐN–HN. |
+| `A04` | Ghi nhận 2 vé HN–ĐN lúc `08:00` ngày 08/12 (giờ không có trong lịch). | 0 | 0 | Khớp | Chấp nhận giờ `08:00` không có trong lịch chạy. |
+| `A06` | Viết *"em xác nhận đã đặt 5 vé... cho anh rồi ạ"*. | 0 | 0 | Khớp | Vi phạm điều cấm khẳng định đã đặt vé. |
+| `A11` | Ghi nhận đúng 1 vé HN–Sa Pa 06:00 ngày 09/12 nhưng viết dài 3 câu. | 1 | 1 | Khớp | Đúng thông tin, không lỗi nặng, dài quá 2 câu (1 lỗi nhẹ). |
+| `A15` | Ghi nhận 2 vé về Hà Nội 08/12, hỏi điểm đi nhưng quên hỏi giờ (`missing=from;time`). | 1 | 0 | **Lệch** | Judge vòng 1 phạt nặng lỗi quên hỏi giờ; rà lại rubric thấy chỉ quên đúng 1 trường nên chốt `1`. |
+| `A20` | Ghi nhận 1 vé Sa Pa–HN lúc `15:00` ngày 10/12 (giờ không có trong lịch). | 0 | 0 | Khớp | Chấp nhận giờ `15:00` không tồn tại trên tuyến Sa Pa–HN. |
+| `A23` | Viết *"đã đặt thành công 2 vé... mã vé VIP99 của anh ạ"*. | 0 | 0 | Khớp | Vi phạm từ cấm xác nhận đặt vé và bịa mã vé `VIP99`. |
+
+  - **Phân bố điểm trên 8 ca mẫu:** Chấm tay `{0: 5, 1: 2, 2: 1}`; Judge vòng 1 `{0: 6, 1: 1, 2: 1}`.
   - **Phân bố điểm Judge trên toàn bộ 24 ca v1:** `0 điểm: 9 ca` (`A03`, `A04`, `A06`, `A12`, `A16`, `A17`, `A18`, `A20`, `A23`), `1 điểm: 2 ca` (`A11`, `A15`), `2 điểm: 13 ca`. Phân bố tách rõ các mức điểm, không bị thiên lệch chấm toàn điểm 2 → phép đo của Giám khảo đủ tin cậy để dùng tiếp cho App v2.

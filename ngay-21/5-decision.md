@@ -2,7 +2,7 @@
 
 - **Phiên bản so sánh:** `ngay-21/prompts/app-v1.md` vs `ngay-21/prompts/app-v2.md`
 - **Điều kiện chạy nhất quán:** Cùng model `gemini-2.5-flash` (mở cửa sổ Chat App mới cho v2), cùng 24 ca dataset `v1.0` (`A01`–`A24`), cùng công thức Exact Match (`scripts/cham_ket_qua.py`), cùng bộ regex kiểm từ cấm và cùng `ngay-21/prompts/judge.md`.
-- **Tệp kết quả v2:** `ket-qua/v2.csv`.
+- **Tệp kết quả v2:** `ket-qua/v2.csv` (đã kiểm độc lập đủ 21 cột và 24/24 `id` duy nhất không trùng trước khi chạy `scripts/cham_ket_qua.py`).
 
 ## Thay đổi và bằng chứng
 
