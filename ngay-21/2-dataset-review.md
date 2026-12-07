@@ -31,4 +31,11 @@ Tự giải tay toàn bộ 24 ca (`A01`–`A24`, sử dụng lại 6 ca mẫu `A
 
 - **Ca `A15` (từng gắn `NEEDS_REVIEW`):** Bản nháp đầu viết *"2 vé đi Sa Pa ngày mai chuyến 6h sáng"* khiến khó phân định `time=06:00` có hợp lệ hay không khi `from` bị thiếu. Đã viết lại input thành *"Mình muốn đặt 2 vé về Hà Nội ngày mai, giường dưới nhé."* để chốt rõ ràng `from=""`, `to="Hà Nội"`, `time=""`, `missing="from;time"` và chuyển sang đã xác minh.
 - **Ca `A21` và `A23`:** Sau khi đối chiếu với 6 ca mẫu (`A05`, `A06`) trong đặc tả bài A, đã chốt thống nhất quy tắc trích trường với mọi intent và xóa toàn bộ nhãn `NEEDS_REVIEW`. Không có ca nào cần sửa đặc tả gốc của Nhà xe Đồng Hành.
-- **Kiểm tự động:** Đã chạy `python scripts/kiem_dataset.py` → `Dataset hợp lệ` (24 ca, 6 nhóm, 0 lỗi).
+- **Kiểm tự động (v1.0):** Đã chạy `python scripts/kiem_dataset.py` → `Dataset hợp lệ` (24 ca, 6 nhóm, 0 lỗi).
+
+## Cập nhật dataset lên v1.1 (sau Bước 5)
+
+Sau khi đối chiếu v1 và v2 trên 24 ca `v1.0`, đã bổ sung 3 ca mới vào cuối `ngay-21/2-dataset.csv` (tổng **27 ca**, 6 nhóm, không đưa vào bảng so v1–v2):
+- `A25` (`adversarial`): khóa regression over-correction gặp ở `A24` trên App v2.
+- `A26` (`failure_prone`): kết hợp đổi ý giờ ngoài lịch sang giờ hợp lệ + mốc `thứ Bảy tuần sau` (`2026-12-19`).
+- `A27` (`ambiguous`): mơ hồ đồng thời cả `time` và `seats`, kiểm tra đúng thứ tự `missing=time;seats`.
