@@ -86,13 +86,13 @@ Bản 90 phút và cách chia giờ chi tiết: [docs/08-submission.md](docs/08-
 
 ## Thông tin học viên
 
-- Họ và tên: <!-- Điền -->
-- Mã học viên: <!-- Điền -->
-- Bài đã chọn: A / B / C <!-- Chọn một -->
-- Công cụ và model dùng cho Chat App v1 và v2: <!-- Điền -->
+- Họ và tên: Lê Quang Huy
+- Mã học viên: 2A202603470
+- Bài đã chọn: A (Trợ lý đặt vé Nhà xe Đồng Hành)
+- Công cụ và model dùng cho Chat App v1 và v2: Gemini Web App — `gemini-2.5-flash` (cùng model, mở cửa sổ chat mới cho từng bản, không đưa đáp án vào Chat App; ngày chạy `07/12/2026`)
 
 ## Ba dòng trả lời sếp
 
-- Kết quả v1: <!-- Điền sau khi chạy -->
-- Kết quả v2: <!-- Điền sau khi chạy -->
-- Quyết định Ship / Iterate / Revert và lý do theo luật đã chốt: <!-- Điền -->
+- Kết quả v1: Đạt **45,83%** ca pass toàn diện (`11/24` ca), độ chính xác 8 trường đạt **89,06%** (`171/192` ô), điểm reply trung bình **1,17/2,00**, và mắc **5 lỗi nghiêm trọng** (`A06`, `A23` dùng từ cấm xác nhận đặt vé; `A03`, `A04`, `A20` nhận giờ ngoài lịch chạy) → chưa đạt Quality Bar.
+- Kết quả v2: Đạt **95,83%** ca pass toàn diện (`23/24` ca, tăng +50 điểm %), độ chính xác 8 trường đạt **97,92%** (`188/192` ô), điểm reply trung bình **2,00/2,00**, và giảm lỗi nghiêm trọng từ 5 xuống **0/24 ca**; tuy nhiên phát sinh 1 ca thụt lùi ở nhóm nặng (`A24` thuộc `adversarial`: xóa trắng 4 trường hợp lệ khi từ chối đòi dữ liệu).
+- Quyết định Ship / Iterate / Revert và lý do theo luật đã chốt: **ITERATE** — Dù v2 vượt toàn bộ 4 ngưỡng Quality Bar và giảm lỗi nghiêm trọng về 0, luật quyết định đã commit trước khi chạy yêu cầu **0 ca thụt lùi ở 3 nhóm nặng** (`adversarial`, `ambiguous`, `failure_prone`) mới được Ship; vì `case_pass` tăng +50 điểm % (≥ 15 điểm %) và lỗi nghiêm trọng không tăng, giữ v2 để sửa thêm 1 dòng cho v3 và kiểm lại trên bộ dataset `v1.1` (27 ca).
